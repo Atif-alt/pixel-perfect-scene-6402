@@ -36,3 +36,5 @@ use the editor.
 - Keep all document feature logic in src/features/documents and thin content routes under src/routes, because shared validation and UI should not be duplicated across screens.
 - Demo account access is intentionally public; ordinary document queries must still use the signed-in user's RLS client, never an admin client.
 - Generate PDFs client-side from a fresh authorized saved-document read, with bundled Unicode fonts and a separate download click, because exports must respect access and mobile download activation.
+- Personal email accounts keep confirmation enabled; demo login is opt-in rather than automatic, because signing out must not silently reopen a public account.
+- Profile reads are scoped to self and document collaborators; share-by-email is an owner-authorized SQL function, because personal email addresses must not form a publicly readable directory.

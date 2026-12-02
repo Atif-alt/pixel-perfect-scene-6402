@@ -34,6 +34,7 @@ import { useDemoAuth } from "@/features/documents/demo-auth";
 import { getDocument, updateDocument } from "@/features/documents/documents.functions";
 import type { Json } from "@/integrations/supabase/types";
 import { PdfExportDialog } from "@/features/documents/pdf-export-dialog";
+import { AccountPage } from "@/features/documents/account-form";
 export const Route = createFileRoute("/document/$id")({
   head: () => ({
     meta: [
@@ -65,6 +66,7 @@ function DocumentPage() {
     enabled: !!user && !loading,
     retry: false,
   });
+  if (!loading && !user) return <AccountPage />;
   if (loading || query.isPending)
     return (
       <div className="loading-state min-h-screen">

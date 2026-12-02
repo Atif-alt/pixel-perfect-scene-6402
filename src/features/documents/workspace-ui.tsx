@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { FileText, ChevronDown, Check, Users, Link2, X, Loader2 } from "lucide-react";
+import { FileText, ChevronDown, Check, Users, Link2, X, Loader2, LogOut, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { DEMO_USERS, useDemoAuth } from "./demo-auth";
 import { getDocument, shareDocument, removeShare } from "./documents.functions";
+import { AccountForm } from "./account-form";
 
 export function Brand() {
   return (
@@ -43,58 +44,89 @@ export function Avatar({ name = "Atif" }: { name?: string }) {
   );
 }
 export function UserMenu({ compact = false }: { compact?: boolean }) {
-  const { user, switchUser, loading } = useDemoAuth();
-  const name = String(user?.user_metadata["display_name"] ?? "Atif");
+  const { user, switchUser, loading, signOut } = useDemoAuth();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const isDemo = user?.email?.endsWith("@docspace.demo");
+  const name = String(user?.user_metadata["display_name"] ?? user?.email ?? "Account");
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className={compact ? "gap-2" : "profile-button"}
-          aria-label="Switch demo account"
-        >
-          <Avatar name={name} />
-          {!compact && (
-            <>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold">
-                  {name === "Atif" ? "Atif Uddin" : name}
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            className={compact ? "gap-2" : "profile-button"}
+            aria-label="Account menu"
+          >
+            <Avatar name={name} />
+            {!compact && (
+              <>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold truncate" title={name}>
+                    {name === "Atif" ? "Atif Uddin" : name}
+                  </span>
+                  <span className="block text-[10px] text-muted-foreground mt-1">
+                    Personal workspace
+                  </span>
                 </span>
-                <span className="block text-[10px] text-muted-foreground mt-1">
-                  Personal workspace
-                </span>
-              </span>
-              <ChevronDown size={14} />
-            </>
-          )}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel className="text-xs">Switch demo account</DropdownMenuLabel>
-        <p className="px-2 py-2 text-[10px] text-muted-foreground leading-relaxed">
-          Public demo accounts. Not production authentication. Don’t store sensitive information.
-        </p>
-        <DropdownMenuSeparator />
-        {DEMO_USERS.map((n) => (
+                <ChevronDown size={14} />
+              </>
+            )}
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuLabel className="text-xs truncate" title={user?.email}>
+            {user?.email}
+          </DropdownMenuLabel>
+          <DropdownMenuItem onSelect={() => setAccountOpen(true)}>
+            <Mail />
+            Sign in with another email
+          </DropdownMenuItem>
           <DropdownMenuItem
-            key={n}
-            disabled={loading}
             onSelect={() => {
-              void switchUser(n).catch((e) => toast.error(String(e)));
+              void signOut().catch((e) => toast.error(String(e)));
             }}
           >
-            <Avatar name={n} />
-            <div className="flex-1 text-xs">
-              {n}
-              <span className="block text-[10px] text-muted-foreground">
-                {n.toLowerCase()}@docspace.demo
-              </span>
-            </div>
-            {name === n && <Check className="text-primary" />}
+            <LogOut />
+            Sign out
           </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel className="text-xs">Switch demo account</DropdownMenuLabel>
+          <p className="px-2 py-2 text-[10px] text-muted-foreground leading-relaxed">
+            Public demo accounts. Not production authentication. Don’t store sensitive information.
+          </p>
+          <DropdownMenuSeparator />
+          {DEMO_USERS.map((n) => (
+            <DropdownMenuItem
+              key={n}
+              disabled={loading}
+              onSelect={() => {
+                void switchUser(n).catch((e) => toast.error(String(e)));
+              }}
+            >
+              <Avatar name={n} />
+              <div className="flex-1 text-xs">
+                {n}
+                <span className="block text-[10px] text-muted-foreground">
+                  {n.toLowerCase()}@docspace.demo
+                </span>
+              </div>
+              {isDemo && name === n && <Check className="text-primary" />}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Dialog open={accountOpen} onOpenChange={setAccountOpen}>
+        <DialogContent className="bg-card max-w-[440px]">
+          <DialogHeader>
+            <DialogTitle className="sr-only">Sign in or create account</DialogTitle>
+            <DialogDescription className="sr-only">
+              Use your personal email address to access DocSpace.
+            </DialogDescription>
+          </DialogHeader>
+          <AccountForm onSuccess={() => setAccountOpen(false)} />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 export function ErrorState({ message, retry }: { message: string; retry: () => void }) {

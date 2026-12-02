@@ -10,3 +10,6 @@
 - [ ] Public source repository URL (requires user-provided public repository)
 
 - [x] Saved-document PDF export and download verification
+
+- [x] Personal email signup/login, sign-out and email-only account forms
+- [x] Verify non-demo user persistence and privacy

@@ -12,13 +12,13 @@ The existing application stack was preserved as requested. Express, Prisma and S
 - Create, rename, reopen, delete with confirmation, and persistent structured rich-text content.
 - Bold, italic, underline, headings, alignment, lists, undo and redo.
 - One-second debounced autosave, manual save, save feedback, version conflict detection and refresh warning for unsaved edits.
-- Share with a registered demo email, change viewer/editor access, revoke access and copy a restricted document link.
+- Share with any registered email, change viewer/editor access, revoke access and copy a restricted document link.
 - Owner-only deletion and sharing, backend-enforced viewer access, immutable ownership.
 - Import `.txt` and `.md`, up to **2 MiB (2,097,152 bytes)**. Markdown headings, emphasis, lists, quotes and code are converted to editor JSON. Raw HTML is never injected. DOCX is not supported.
 - Desktop/mobile layouts, notifications, empty and failure states.
 
 ## Demo accounts
-Use the profile menu to switch accounts; the initial session is Atif.
+Use the sign-in screen or account menu to explore demo accounts. Demo access is opt-in; signed-out visitors see email sign-in.
 
 | Name | Email | Password |
 |---|---|---|
@@ -64,3 +64,8 @@ Not simultaneous real-time editing: version checks reject a stale save rather th
 
 ## Deliverables
 [Architecture](ARCHITECTURE.md) · [AI workflow](AI_WORKFLOW.md) · [Submission](SUBMISSION.md) · [Walkthrough link status](VIDEO_URL.txt)
+
+## Personal email accounts
+Create an account with email and password only. Confirm the email link before signing in; confirmation remains enabled. Sign-in, sign-out and password reset are supported. Personal profiles are readable only by the account owner and document collaborators. Sharing uses an owner-authorized exact-email lookup; recipients must sign up first.
+
+A non-demo test account was used to verify actual login, private document creation, save/refresh, and sign-out. Signup confirmation state is covered by an automated client test; delivery to a real mailbox has not been verified. Public signup rejects reserved/non-deliverable test addresses.

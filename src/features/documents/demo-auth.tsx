@@ -8,12 +8,14 @@ type Auth = {
   loading: boolean;
   error: string;
   switchUser: (name: string) => Promise<void>;
+  signOut: () => Promise<void>;
 };
 const DemoContext = createContext<Auth>({
   user: null,
   loading: true,
   error: "",
   switchUser: async () => {},
+  signOut: async () => {},
 });
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -27,8 +29,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       password: DEMO_PASSWORD,
     });
     if (result.error) setError(result.error.message);
-    setUser(result.data.user);
+    else setUser(result.data.user);
     setLoading(false);
+  }
+  async function signOut() {
+    const result = await supabase.auth.signOut();
+    if (result.error) throw result.error;
+    setUser(null);
+    setError("");
   }
   useEffect(() => {
     let active = true;
@@ -37,12 +45,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (active) setUser(session?.user ?? null);
     });
-    void supabase.auth.getUser().then(async ({ data }) => {
+    void supabase.auth.getUser().then(({ data }) => {
       if (!active) return;
       if (data.user) {
         setUser(data.user);
         setLoading(false);
-      } else await switchUser("Atif");
+      } else setLoading(false);
     });
     return () => {
       active = false;
@@ -50,7 +58,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <DemoContext.Provider value={{ user, loading, error, switchUser }}>
+    <DemoContext.Provider value={{ user, loading, error, switchUser, signOut }}>
       {children}
     </DemoContext.Provider>
   );

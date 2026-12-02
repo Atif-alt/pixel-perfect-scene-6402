@@ -60,6 +60,7 @@ import { validateImport } from "@/features/documents/import";
 import type { JSONContent } from "@tiptap/core";
 import type { Json } from "@/integrations/supabase/types";
 import { PdfExportDialog } from "@/features/documents/pdf-export-dialog";
+import { AccountPage } from "@/features/documents/account-form";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -181,7 +182,7 @@ function Dashboard() {
         ? a.title.localeCompare(b.title)
         : new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime(),
     );
-  const userName = String(user?.user_metadata["display_name"] ?? "Atif");
+  const userName = String(user?.user_metadata["display_name"] ?? user?.email ?? "there");
   async function newDoc(docTitle = "Untitled document") {
     setBusy(true);
     try {
@@ -246,6 +247,7 @@ function Dashboard() {
     setView(v);
     setMobile(false);
   }
+  if (!loading && !user) return <AccountPage />;
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobile ? "open" : ""}`}>
@@ -351,14 +353,16 @@ function Dashboard() {
             )}
           </div>
           <div className="topbar-right">
-            <span className="demo-badge">Demo workspace</span>
+            <span className="demo-badge">
+              {user?.email?.endsWith("@docspace.demo") ? "Demo workspace" : "Personal workspace"}
+            </span>
             <UserMenu compact />
           </div>
         </header>
         <main className="content-wrap">
           <div className="page-heading">
             <div>
-              <h1>
+              <h1 className="break-words">
                 {view === "all"
                   ? `Welcome back, ${userName}`
                   : view === "owned"

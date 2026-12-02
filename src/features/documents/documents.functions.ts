@@ -112,22 +112,11 @@ export const shareDocument = createServerFn({ method: "POST" })
     z.object({ id: z.uuid(), email: z.email(), permission: z.enum(["viewer", "editor"]) }),
   )
   .handler(async ({ data, context }) => {
-    const profile = await context.supabase
-      .from("profiles")
-      .select("id")
-      .eq("email", data.email.toLowerCase())
-      .maybeSingle();
-    check(profile.error);
-    if (!profile.data) throw new Error("No user found with this email. Try a demo account.");
-    if (profile.data.id === context.userId) throw new Error("You already own this document.");
-    const result = await context.supabase
-      .from("document_shares")
-      .upsert(
-        { document_id: data.id, user_id: profile.data.id, permission: data.permission },
-        { onConflict: "document_id,user_id" },
-      )
-      .select("*")
-      .single();
+    const result = await context.supabase.rpc("share_by_email", {
+      doc_id: data.id,
+      target_email: data.email,
+      access_level: data.permission,
+    });
     check(result.error);
     return result.data;
   });

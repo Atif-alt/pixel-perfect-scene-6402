@@ -116,6 +116,22 @@ export type Database = {
     Functions: {
       doc_access: { Args: { doc_id: string; edit?: boolean }; Returns: boolean }
       doc_owned: { Args: { doc_id: string }; Returns: boolean }
+      profile_visible: { Args: { profile_id: string }; Returns: boolean }
+      share_by_email: {
+        Args: { access_level: string; doc_id: string; target_email: string }
+        Returns: {
+          document_id: string
+          id: string
+          permission: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "document_shares"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
