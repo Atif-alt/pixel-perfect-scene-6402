@@ -5,7 +5,7 @@ A polished collaborative document workspace with working rich-text editing, dura
 
 ## Application and source
 - Preview: https://id-preview--1bdb9c09-3d8f-4644-b39c-38c16494852e.lovable.app
-- Live deployment: pending publication and verification.
+- Live deployment: https://pixel-perfect-scene-6402.lovable.app — verified with HTTP 200, actual document creation, save, refresh/readback and deletion on December 2, 2026.
 - Source: this Lovable project's connected repository. A public GitHub URL has not been provided; no public URL is invented here.
 
 ## Demo credentials
@@ -23,7 +23,7 @@ atif@docspace.demo, sara@docspace.demo, alex@docspace.demo — password for all 
 - [x] Twelve passing automated tests, including live database permission tests.
 - [x] Browser acceptance flow across Atif, Sara and Alex; desktop and mobile checks.
 - [x] README, architecture, AI workflow and submission documentation.
-- [ ] Live application verified after publication.
+- [x] Live application verified after publication.
 - [ ] Recorded walkthrough URL.
 - [ ] Public source repository URL supplied.
 

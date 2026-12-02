@@ -5,6 +5,6 @@
 - [x] Text/Markdown import
 - [x] Automated tests and browser acceptance flows
 - [x] Assessment documentation
-- [ ] Live deployment verification (publishing in progress)
+- [x] Live deployment verification (published URL verified with actual save/readback)
 - [ ] Recorded walkthrough URL (requires a recorded walkthrough)
 - [ ] Public source repository URL (requires user-provided public repository)
