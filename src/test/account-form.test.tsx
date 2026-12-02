@@ -12,13 +12,13 @@ describe("Email-only signup", () => {
     signUp.mockResolvedValue({ data: { session: null }, error: null });
     const success = vi.fn();
     render(<AccountForm onSuccess={success} />);
-    fireEvent.click(screen.getByRole("button", { name: "Create account", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
     fireEvent.change(screen.getByLabelText("Email address"), {
       target: { value: "new@docspace.test" },
     });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "password-for-test" } });
     fireEvent.submit(
-      screen.getByRole("button", { name: "Create account", exact: true }).closest("form") ??
+      screen.getByRole("button", { name: "Create account" }).closest("form") ??
         document.createElement("form"),
     );
     await waitFor(() => expect(signUp).toHaveBeenCalled());
