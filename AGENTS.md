@@ -35,3 +35,4 @@ use the editor.
 - Store TipTap content as structured JSON and require a matching version on saves, because formatting must survive reload and concurrent edits must not silently overwrite newer content.
 - Keep all document feature logic in src/features/documents and thin content routes under src/routes, because shared validation and UI should not be duplicated across screens.
 - Demo account access is intentionally public; ordinary document queries must still use the signed-in user's RLS client, never an admin client.
+- Generate PDFs client-side from a fresh authorized saved-document read, with bundled Unicode fonts and a separate download click, because exports must respect access and mobile download activation.

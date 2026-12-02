@@ -19,6 +19,7 @@ import {
   Undo2,
   Redo2,
   Share2,
+  Download,
   Check,
   Loader2,
   LockKeyhole,
@@ -32,6 +33,7 @@ import { ShareDialog, UserMenu, ErrorState, Avatar } from "@/features/documents/
 import { useDemoAuth } from "@/features/documents/demo-auth";
 import { getDocument, updateDocument } from "@/features/documents/documents.functions";
 import type { Json } from "@/integrations/supabase/types";
+import { PdfExportDialog } from "@/features/documents/pdf-export-dialog";
 export const Route = createFileRoute("/document/$id")({
   head: () => ({
     meta: [
@@ -103,6 +105,7 @@ function EditorWorkspace({ data }: { data: DocumentData }) {
   const [status, setStatus] = useState<"saved" | "dirty" | "saving" | "error">("saved");
   const [revision, setRevision] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [count, setCount] = useState(0);
   const [, refreshToolbar] = useState(0);
   const owner = data.document.owner_id === data.userId;
@@ -305,6 +308,15 @@ function EditorWorkspace({ data }: { data: DocumentData }) {
           </div>
         </div>
         <div className="editor-actions">
+          <Button
+            variant="ghost"
+            size="icon"
+            title="Export as PDF"
+            aria-label="Export as PDF"
+            onClick={() => setExportOpen(true)}
+          >
+            <Download />
+          </Button>
           {canEdit && (
             <Button
               variant="ghost"
@@ -445,6 +457,7 @@ function EditorWorkspace({ data }: { data: DocumentData }) {
         </div>
       </main>
       <ShareDialog id={data.document.id} open={shareOpen} onOpenChange={setShareOpen} />
+      {exportOpen && <PdfExportDialog id={data.document.id} onClose={() => setExportOpen(false)} />}
     </div>
   );
 }

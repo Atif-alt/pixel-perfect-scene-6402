@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import {
   Plus,
   Upload,
+  Download,
   FileText,
   Users,
   Clock3,
@@ -58,6 +59,7 @@ import {
 import { validateImport } from "@/features/documents/import";
 import type { JSONContent } from "@tiptap/core";
 import type { Json } from "@/integrations/supabase/types";
+import { PdfExportDialog } from "@/features/documents/pdf-export-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -163,6 +165,7 @@ function Dashboard() {
   const [mobile, setMobile] = useState(false);
   const [busy, setBusy] = useState(false);
   const [shareId, setShareId] = useState<string | null>(null);
+  const [exportId, setExportId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [renameId, setRenameId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -606,6 +609,10 @@ function Dashboard() {
                                 <Share2 />
                                 {isOwned ? "Share" : "View access"}
                               </DropdownMenuItem>
+                              <DropdownMenuItem onSelect={() => setExportId(doc.id)}>
+                                <Download />
+                                Export as PDF
+                              </DropdownMenuItem>
                               {isOwned && (
                                 <DropdownMenuItem
                                   className="text-destructive"
@@ -773,6 +780,7 @@ function Dashboard() {
           }}
         />
       )}
+      {exportId && <PdfExportDialog id={exportId} onClose={() => setExportId(null)} />}
     </div>
   );
 }
